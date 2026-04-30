@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename ='../static/estilo.css')}}">
+    <title>Ia chat...</title>
+</head>
+<body>
+
+    <!--Form para enviar as perguntas, usando metodo post-->
+    <div class="redondo">
+    <form method="POST">
+        <h1>Resulos de IA</h1><br>
+        <h4>Flask - Python - Lmstudio</h4>
+        <hr>
+        <input type="text" id="pergunta" name="pergunta" required>
+        <input type="submit" value="Enviar">
+    </form>
+    </div>
+
+    <div class="redondo">
+
+        <h2>Prompts Q & A</h2> 
+        <hr>
+        <!--for loop para exibir as perguntas e respostas armazenadas na lista-->
+        <!--como a lista já une os pares de perguntas e respostas, não é necessario demais procedimentos-->
+        {%for pergunta, resposta in pergunta_e_resposta|reverse %}
+            <div id="msg">
+                <h3>Pergunta</h3>
+                <p>{{pergunta}}</p>
+                <h3>Resposta</h3>
+                <p>{{resposta}}</p>
+            </div>
+        {%endfor%}
+    </div>
+    <!--Recebe os valores na váriavel doc e lê linha por linha-->
+    <div class="redondo">
+        <h1>Documento .txt de relatório:</h1>
+        <hr>
+        <div id="msg">
+            {%for linha in doc%}
+                {{linha}}
+            {%endfor%}
+        </div>
+    </div>
+</body>
+</html>
